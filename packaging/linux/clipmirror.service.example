@@ -1,0 +1,14 @@
+[Unit]
+Description=ClipMirror text clipboard agent
+After=graphical-session.target network-online.target
+
+[Service]
+Type=simple
+# Copy this file to ~/.config/systemd/user/clipmirror.service and replace values.
+ExecStart=/usr/local/bin/clipmirror --listen 45900 --peer MAC_IP:45900 --key REPLACE_WITH_64_HEX_KEY
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
+
